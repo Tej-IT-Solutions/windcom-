@@ -1,0 +1,6 @@
+{
+  "name": "Windcom Distributions Pvt. Ltd.",
+  "description": "Official corporate website and B2B product discovery platform for Windcom Distributions Pvt. Ltd. featuring Business Stationery, Journals, Art & Craft, and Office Products catalogues.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
