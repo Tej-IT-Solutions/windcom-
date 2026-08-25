@@ -4,8 +4,8 @@ import { NavigationProvider, useNavigation } from './context/NavigationContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { SearchOverlay } from './components/layout/SearchOverlay';
-import { EnquiryDrawer } from './components/layout/EnquiryDrawer';
-import { CompareDrawer } from './components/layout/CompareDrawer';
+import { CorporateEnquiryModal } from './components/layout/CorporateEnquiryModal';
+import { WindcomCursor } from './components/effects/WindcomCursor';
 
 // Pages
 import { HomePage } from './pages/HomePage';
@@ -42,7 +42,6 @@ const AppContent: React.FC = () => {
       case 'about':
         return <AboutPage />;
       case 'contact':
-        return <ContactPage />;
       case 'enquiry':
         return <ContactPage />;
       default:
@@ -51,23 +50,26 @@ const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900 flex flex-col font-sans selection:bg-red-500 selection:text-white">
-      {/* Sticky Top Corporate Navbar */}
-      <Navbar />
+    <>
+      <WindcomCursor />
 
-      {/* Main Routed Page Content */}
-      <div className="flex-1">
-        {renderActiveRoute()}
+      <div className="min-h-screen bg-stone-50 text-stone-900 flex flex-col font-sans selection:bg-red-600 selection:text-white">
+        {/* Sticky Top Corporate Navbar */}
+        <Navbar />
+
+        {/* Main Routed Page Content */}
+        <main className="flex-1">
+          {renderActiveRoute()}
+        </main>
+
+        {/* Global Modals & Overlays */}
+        <SearchOverlay />
+        <CorporateEnquiryModal />
+
+        {/* Corporate Master Footer */}
+        <Footer />
       </div>
-
-      {/* Modals, Drawers & Overlays */}
-      <SearchOverlay />
-      <EnquiryDrawer />
-      <CompareDrawer />
-
-      {/* Corporate Master Footer */}
-      <Footer />
-    </div>
+    </>
   );
 };
 

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
-import { ViewRoute, FilterState } from '../types';
+import { ViewRoute, FilterState, Product } from '../types';
 
 interface NavigationContextType {
   currentRoute: ViewRoute;
@@ -11,7 +11,7 @@ interface NavigationContextType {
   selectedProductId: string | null;
   setSelectedProductId: (id: string | null) => void;
   
-  // Active Filter state for /products
+  // Active Filter state for portfolio
   filters: FilterState;
   setFilters: React.Dispatch<React.SetStateAction<FilterState>>;
   resetFilters: () => void;
@@ -19,6 +19,13 @@ interface NavigationContextType {
   // Global search modal
   isSearchOpen: boolean;
   setIsSearchOpen: (open: boolean) => void;
+
+  // Global Corporate Enquiry Modal
+  isEnquiryModalOpen: boolean;
+  setIsEnquiryModalOpen: (open: boolean) => void;
+  enquiryProductContext: Product | null;
+  setEnquiryProductContext: (product: Product | null) => void;
+  openCorporateEnquiry: (product?: Product) => void;
   
   // Fast Navigation Helpers
   navigateToProduct: (productId: string) => void;
@@ -48,6 +55,8 @@ export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
   const [filters, setFilters] = useState<FilterState>(initialFilters);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
+  const [enquiryProductContext, setEnquiryProductContext] = useState<Product | null>(null);
 
   const setCurrentRoute = (route: ViewRoute) => {
     setCurrentRouteState(route);
@@ -56,6 +65,15 @@ export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   const resetFilters = () => {
     setFilters(initialFilters);
+  };
+
+  const openCorporateEnquiry = (product?: Product) => {
+    if (product) {
+      setEnquiryProductContext(product);
+    } else {
+      setEnquiryProductContext(null);
+    }
+    setIsEnquiryModalOpen(true);
   };
 
   const navigateToProduct = (productId: string) => {
@@ -109,6 +127,11 @@ export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         resetFilters,
         isSearchOpen,
         setIsSearchOpen,
+        isEnquiryModalOpen,
+        setIsEnquiryModalOpen,
+        enquiryProductContext,
+        setEnquiryProductContext,
+        openCorporateEnquiry,
         navigateToProduct,
         navigateToCategory,
         navigateToSubcategory,

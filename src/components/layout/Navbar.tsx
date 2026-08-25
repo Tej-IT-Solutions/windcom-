@@ -1,24 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { WindcomLogo } from '../common/WindcomLogo';
-import { MegaMenu } from './MegaMenu';
 import { useNavigation } from '../../context/NavigationContext';
-import { useEnquiry } from '../../context/EnquiryContext';
 import { 
   Search, 
-  FileText, 
   Menu, 
   X, 
-  ChevronDown, 
-  Layers, 
   Send,
-  Building2,
-  FileSpreadsheet
+  ArrowRight
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
-  const { currentRoute, setCurrentRoute, setIsSearchOpen } = useNavigation();
-  const { totalItemsCount, setIsEnquiryDrawerOpen, compareItems, setIsCompareDrawerOpen } = useEnquiry();
-  const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
+  const { currentRoute, setCurrentRoute, setIsSearchOpen, openCorporateEnquiry } = useNavigation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -44,27 +36,27 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { label: 'Home', route: 'home' },
-    { label: 'Master Catalogue', route: 'products', hasMega: true },
-    { label: 'Collections', route: 'brands' },
-    { label: 'Digital Catalogues', route: 'catalogues' },
-    { label: 'B2B Solutions', route: 'solutions' },
     { label: 'About Windcom', route: 'about' },
-    { label: 'Corporate Contact', route: 'contact' }
+    { label: 'Our Portfolio', route: 'products' },
+    { label: 'Brands / Collections', route: 'brands' },
+    { label: 'Corporate Solutions', route: 'solutions' },
+    // { label: 'Digital Catalogues', route: 'catalogues' },
+    { label: 'Contact', route: 'contact' }
   ];
 
   return (
     <header
       className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-200/80 py-2.5'
-          : 'bg-white border-b border-stone-200 py-3.5'
+          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-200/80 py-3'
+          : 'bg-white border-b border-stone-200 py-4'
       }`}
-      id="windcom-main-header"
+      id="windcom-corporate-header"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Brand Logo */}
+          {/* Brand Logo with Corporate Positioning */}
           <button
             onClick={() => setCurrentRoute('home')}
             className="flex items-center text-left focus:outline-hidden group"
@@ -74,46 +66,17 @@ export const Navbar: React.FC = () => {
           </button>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-1" aria-label="Main Navigation">
+          <nav className="hidden lg:flex items-center space-x-1" aria-label="Corporate Navigation">
             {navLinks.map((link) => {
               const isActive = currentRoute === link.route;
               
-              if (link.hasMega) {
-                return (
-                  <div
-                    key={link.label}
-                    className="relative"
-                    onMouseEnter={() => setIsMegaMenuOpen(true)}
-                  >
-                    <button
-                      onClick={() => {
-                        setCurrentRoute('products');
-                        setIsMegaMenuOpen(false);
-                      }}
-                      className={`px-3 py-2 text-[13.5px] font-semibold rounded-md flex items-center gap-1 transition-colors ${
-                        isActive
-                          ? 'text-red-600 bg-red-50/70'
-                          : 'text-stone-700 hover:text-red-600 hover:bg-stone-50'
-                      }`}
-                    >
-                      {link.label}
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          isMegaMenuOpen ? 'rotate-180 text-red-600' : 'text-stone-400'
-                        }`}
-                      />
-                    </button>
-                  </div>
-                );
-              }
-
               return (
                 <button
                   key={link.label}
                   onClick={() => setCurrentRoute(link.route as any)}
-                  className={`px-3 py-2 text-[13.5px] font-semibold rounded-md transition-colors ${
+                  className={`px-3 py-2 text-[13.5px] font-semibold rounded-lg transition-colors ${
                     isActive
-                      ? 'text-red-600 bg-red-50/70 font-bold'
+                      ? 'text-red-600 bg-red-50/80 font-bold'
                       : 'text-stone-700 hover:text-red-600 hover:bg-stone-50'
                   }`}
                 >
@@ -123,67 +86,38 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Action Buttons: Search, Compare, Corporate RFQ, CTA */}
-          <div className="flex items-center space-x-2.5">
+          {/* Right Controls: Search & Corporate Enquiry */}
+          <div className="flex items-center space-x-3">
             
-            {/* Quick Search Button */}
+            {/* Quick Search */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="p-2 rounded-lg text-stone-600 hover:text-red-600 hover:bg-stone-100 transition-colors flex items-center gap-2 text-xs font-medium border border-transparent hover:border-stone-200"
-              title="Search products, SKUs, GSM or categories (⌘K)"
+              className="p-2.5 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition-colors flex items-center gap-2 text-xs font-medium border border-transparent hover:border-stone-200"
+              title="Search portfolio, categories, or collections (⌘K)"
               aria-label="Search"
             >
               <Search className="w-4 h-4 text-stone-700" />
-              <span className="hidden xl:inline text-stone-500 text-xs">Search SKUs...</span>
+              <span className="hidden xl:inline text-stone-500 text-xs">Search...</span>
               <kbd className="hidden xl:inline-block px-1.5 py-0.5 text-[10px] font-mono font-medium text-stone-500 bg-stone-100 border border-stone-200 rounded">
                 ⌘K
               </kbd>
             </button>
 
-            {/* Product Comparison Pill (if items exist) */}
-            {compareItems.length > 0 && (
-              <button
-                onClick={() => setIsCompareDrawerOpen(true)}
-                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-stone-100 text-stone-800 hover:bg-stone-200 text-xs font-semibold border border-stone-300 transition-colors"
-                title="View Technical Specification Comparison"
-              >
-                <Layers className="w-3.5 h-3.5 text-stone-700" />
-                <span>Compare</span>
-                <span className="bg-stone-900 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
-                  {compareItems.length}
-                </span>
-              </button>
-            )}
-
-            {/* Corporate RFQ Schedule Pill */}
+            {/* Corporate Enquiry Primary CTA */}
             <button
-              onClick={() => setIsEnquiryDrawerOpen(true)}
-              className="relative flex items-center gap-2 px-3 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white transition-all shadow-xs group"
-              aria-label="View Corporate RFQ Schedule"
-              id="nav-enquiry-basket-btn"
-            >
-              <FileSpreadsheet className="w-4 h-4 text-red-400 group-hover:scale-110 transition-transform" />
-              <span className="text-xs font-semibold hidden md:inline">Corporate RFQ</span>
-              {totalItemsCount > 0 && (
-                <span className="flex items-center justify-center bg-red-600 text-white text-[11px] font-bold h-5 min-w-[20px] px-1 rounded-full">
-                  {totalItemsCount}
-                </span>
-              )}
-            </button>
-
-            {/* Direct Partner Enquiry CTA */}
-            <button
-              onClick={() => setCurrentRoute('contact')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-xs"
+              onClick={() => openCorporateEnquiry()}
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-sm shadow-red-600/20 group"
+              id="nav-corporate-enquiry-btn"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>Procurement Desk</span>
+              <span>Corporate Enquiry</span>
+              <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
             </button>
 
             {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100 focus:outline-hidden"
+              className="lg:hidden p-2.5 rounded-xl text-stone-700 hover:bg-stone-100 focus:outline-hidden"
               aria-label="Toggle Menu"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -192,34 +126,19 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Desktop Mega Menu */}
-      {isMegaMenuOpen && (
-        <MegaMenu onClose={() => setIsMegaMenuOpen(false)} />
-      )}
-
       {/* Mobile Slide-Down Menu */}
       {isMobileMenuOpen && (
         <div className="lg:hidden border-t border-stone-200 bg-white px-4 pt-3 pb-6 space-y-3 shadow-xl animate-in slide-in-from-top-2 duration-200">
-          <div className="grid grid-cols-2 gap-2 pb-3 border-b border-stone-100">
+          <div className="pb-2">
             <button
               onClick={() => {
                 setIsSearchOpen(true);
                 setIsMobileMenuOpen(false);
               }}
-              className="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-stone-100 text-stone-800 text-xs font-semibold"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-stone-100 text-stone-800 text-xs font-semibold"
             >
               <Search className="w-4 h-4 text-red-600" />
-              Search SKUs
-            </button>
-            <button
-              onClick={() => {
-                setIsEnquiryDrawerOpen(true);
-                setIsMobileMenuOpen(false);
-              }}
-              className="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-stone-900 text-white text-xs font-semibold"
-            >
-              <FileSpreadsheet className="w-4 h-4 text-red-400" />
-              RFQ Schedule ({totalItemsCount})
+              Search Products & Collections
             </button>
           </div>
 
@@ -231,14 +150,13 @@ export const Navbar: React.FC = () => {
                   setCurrentRoute(link.route as any);
                   setIsMobileMenuOpen(false);
                 }}
-                className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold flex items-center justify-between ${
+                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between ${
                   currentRoute === link.route
-                    ? 'bg-red-50 text-red-600'
+                    ? 'bg-red-50 text-red-600 font-bold'
                     : 'text-stone-700 hover:bg-stone-50'
                 }`}
               >
                 <span>{link.label}</span>
-                {link.hasMega && <span className="text-xs text-stone-400 font-normal">4 Categories</span>}
               </button>
             ))}
           </div>
@@ -246,13 +164,13 @@ export const Navbar: React.FC = () => {
           <div className="pt-3 border-t border-stone-100">
             <button
               onClick={() => {
-                setCurrentRoute('contact');
                 setIsMobileMenuOpen(false);
+                openCorporateEnquiry();
               }}
-              className="w-full py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-sm flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xs"
             >
               <Send className="w-4 h-4" />
-              Corporate Procurement Desk
+              Corporate Enquiry
             </button>
           </div>
         </div>

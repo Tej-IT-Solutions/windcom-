@@ -7,7 +7,6 @@ export const CATEGORIES: Category[] = [
     slug: 'business-stationery',
     tagline: 'Precision Document Management, Premium Binders & Executive Filing Systems',
     description: 'Comprehensive archival and filing solutions sourced from the Worldone catalogue. Features heavy-duty 2-D and 4-D ring binders, lever arch files, high-clarity display books, polypropylene separators, and executive conference portfolios.',
-    catalogueSource: 'Worldone Catalogue',
     accentColor: '#B91C1C', // Deep crimson
     image: 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=800&q=80',
     iconName: 'FolderArchive',
@@ -28,7 +27,6 @@ export const CATEGORIES: Category[] = [
     slug: 'journals',
     tagline: 'Luxury Corporate Executive Notebooks, Undated Planners & Master Organizers',
     description: 'Extracted directly from the Journal Catalogue 2026. Featuring over 24 distinctive designer collections including FLUCT, EKO, FLUCT ROYAL, HUE, SWAY, DAILY NOTES, LAVISH, POSH, and WFO. Built with 80-100 GSM acid-free ivory pages, gilded edges, thermal PU, and magnetic closures.',
-    catalogueSource: 'Journal Catalogue 2026',
     accentColor: '#991B1B', // Wine red
     image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80',
     iconName: 'BookOpen',
@@ -47,7 +45,6 @@ export const CATEGORIES: Category[] = [
     slug: 'art-craft',
     tagline: 'Fine Art Papers, Heavyweight Watercolour Blocks, Sketchbooks & Cartridge Pads',
     description: 'Source: Art Catalogue 2026. Complete media range for artists, designers and students from 100 GSM student drawing books to 300 GSM 100% Cotton cold-pressed watercolour blocks, primed acrylic sheets, toned tan/grey paper, and kraft sketch pads.',
-    catalogueSource: 'Art Catalogue 2026',
     accentColor: '#C2410C', // Amber-rust
     image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80',
     iconName: 'Palette',
@@ -66,7 +63,6 @@ export const CATEGORIES: Category[] = [
     slug: 'office-products',
     tagline: 'Commercial Account Books, Legal NCR Challans, Notepads & Office Registers',
     description: 'Complete commercial registry, legal carbonless duplicate/triplicate pads, accounts ledgers, long college notebooks, Rangeela series, desk planners, and executive clipboards compiled from Office Products 2026.',
-    catalogueSource: 'Office Products 2026',
     accentColor: '#1E3A8A', // Corporate Navy
     image: 'https://images.unsplash.com/photo-1583521214690-73421a1829a9?auto=format&fit=crop&w=800&q=80',
     iconName: 'Briefcase',

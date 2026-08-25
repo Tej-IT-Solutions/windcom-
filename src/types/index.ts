@@ -40,7 +40,6 @@ export interface Category {
   slug: string;
   tagline: string;
   description: string;
-  catalogueSource: string;
   subcategories: {
     id: string;
     name: string;
