@@ -80,26 +80,26 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-6">
             
             {/* Facility & Logistics Image Card */}
-            <div className="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-2xs group">
+            {/* <div className="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-2xs group">
               <div className="relative h-44 overflow-hidden">
                 <img
                   src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
-                  alt="Windcom Central Distribution Center and Corporate Office"
+                  alt="Windcom Distributions Corporate Office, Pune"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-transparent flex items-end p-4 text-white">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-red-400 block">
-                      Central Logistics & Showroom
+                      Corporate Office & Distribution Desk
                     </span>
                     <span className="text-xs font-bold text-white">
-                      Windcom Distributions Corporate Park, Mumbai
+                      Windcom Distributions Pvt. Ltd., Pune
                     </span>
                   </div>
                 </div>
               </div>
-            </div>
+            </div> */}
 
             {/* Quick Contact Box */}
             <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-2xs space-y-5">
@@ -113,8 +113,12 @@ export const ContactPage: React.FC = () => {
                   <MapPin className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-stone-900 block">Windcom Distributions Pvt. Ltd.</strong>
-                    <span>Corporate Park & Central Logistics Center</span><br />
-                    <span>Commercial District, Mumbai, Maharashtra, India</span>
+                    <span>Bunglow No. 7, Champasmruti,</span><br />
+                    <span>Shri Shiv Shankar Society,</span><br />
+                    <span>Shivashankar Society,</span><br />
+                    <span>Shivaprasad Housing Society,</span><br />
+                    <span>Dattawadi, Parwati,</span><br />
+                    <span>Pune, Maharashtra 411030</span>
                   </div>
                 </div>
 
@@ -122,8 +126,12 @@ export const ContactPage: React.FC = () => {
                   <Mail className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-stone-900 block">Official Enquiries & RFQ:</strong>
-                    <span className="text-stone-700 font-mono">enquiries@windcomdistributions.com</span><br />
-                    <span className="text-stone-700 font-mono">procurement@windcomdistributions.com</span>
+                    <a 
+                      href="mailto:info@windcomgroup.com" 
+                      className="text-stone-700 font-mono hover:text-red-600 transition-colors block"
+                    >
+                      info@windcomgroup.com
+                    </a>
                   </div>
                 </div>
 
@@ -131,22 +139,28 @@ export const ContactPage: React.FC = () => {
                   <Phone className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-stone-900 block">Distribution Desk & WhatsApp:</strong>
-                    <span className="text-stone-700 font-mono">+91 22 2847 0000 / +91 98200 00000</span>
+                    <a 
+                      href="tel:+919850902038" 
+                      className="text-stone-700 font-mono hover:text-red-600 transition-colors block"
+                    >
+                      +91 99850 902038
+                    </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
                   <Clock className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-stone-900 block">Operating Hours:</strong>
-                    <span>Monday to Saturday: 09:30 AM – 06:30 PM IST</span>
+                    <strong className="text-stone-900 block">Business Hours:</strong>
+                    <span>Monday – Saturday</span><br />
+                    <span>10:00 AM – 7:00 PM IST</span>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Physical Sample Binder Swatch Kit Box */}
-            <div className="bg-stone-900 text-white p-5 rounded-2xl border border-stone-800 space-y-3 relative overflow-hidden">
+            {/* <div className="bg-stone-900 text-white p-5 rounded-2xl border border-stone-800 space-y-3 relative overflow-hidden">
               <div className="flex items-center gap-3">
                 <img
                   src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=200&q=80"
@@ -167,7 +181,7 @@ export const ContactPage: React.FC = () => {
                   </p>
                 </div>
               </div>
-            </div>
+            </div> */}
 
             {/* Direct WhatsApp Action */}
             <div className="bg-emerald-50 p-6 rounded-2xl border border-emerald-200 text-emerald-950 space-y-3">
